@@ -1,4 +1,368 @@
-import {test,expect} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-test("professional homepage and navigation",async({page})=>{await page.goto("/");await expect(page.getByRole("heading",{level:1})).toHaveText(/Engineering.*beyond the code/i);await page.getByRole("link",{name:"Explore selected work"}).click();await expect(page).toHaveURL(/#work$/);await expect(page.getByRole("link",{name:"Send an email"})).toHaveAttribute("href","mailto:or.setuke@gmail.com");expect(await page.locator("body").evaluate(el=>el.scrollWidth<=window.innerWidth)).toBeTruthy();});
-test("accessibility",async({page})=>{await page.goto("/");const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();expect(result.violations).toEqual([]);});
+import { expect, test } from "@playwright/test";
+
+test("portfolio navigation and contact form", async ({ page, request }) => {
+  await page.goto("/");
+
+  await expect(
+    page.getByRole("heading", { name: /Engineering.*beyond the code/i }),
+  ).toBeVisible();
+  const viewport = page.viewportSize();
+  if (viewport && viewport.width <= 760) {
+    await page.locator(".mobile-menu > summary").click();
+    await page
+      .getByRole("navigation", { name: "Mobile navigation" })
+      .getByRole("link", { name: "Diaries — articles and posts" })
+      .click();
+  } else {
+    await page.getByRole("link", { name: "Diaries — articles and posts" }).click();
+  }
+  await expect(page).toHaveURL(/\/diaries$/);
+
+  await page.goto("/");
+  await page.getByRole("link", { name: "Explore selected work" }).click();
+  await expect(page).toHaveURL(/#work$/);
+  await expect(
+    page.getByRole("heading", { name: "Systems shaped around real work." }),
+  ).toBeVisible();
+  await expect(page.getByText("Sovereign OS")).toBeVisible();
+  await expect(page.getByText("Meilisearch", { exact: true })).toBeVisible();
+  await expect(page.getByText("Infrastructure familiarity")).toBeVisible();
+  await expect(page.getByText("PHPUnit", { exact: true })).toBeVisible();
+  await expect(page.getByText("Laravel Auth", { exact: true })).toBeVisible();
+  await expect(page.getByText("Laravel Sanctum", { exact: true })).toBeVisible();
+  await expect(page.getByText("Laravel Facades", { exact: true })).toBeVisible();
+  await expect(page.getByText("Laravel Fortify", { exact: true })).toBeVisible();
+  await expect(page.getByText("OAuth 2.0", { exact: true })).toBeVisible();
+  await expect(page.getByText("OpenID Connect", { exact: true })).toBeVisible();
+  await expect(
+    page.getByText("Authentication middleware", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("External API integration", { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText("Code. Create. Captivate.").first()).toBeVisible();
+  await expect(page.getByAltText("AWS Certified Cloud Practitioner badge")).toBeVisible();
+  await expect(
+    page.getByRole("img", { name: "CodeSpace Academy logo" }),
+  ).toBeVisible();
+  await expect(
+    page.getByAltText("AWS Certified Cloud Practitioner badge"),
+  ).toHaveCSS("object-position", "50% 50%");
+  await expect(
+    page.getByAltText("GitHub Silver Pull Shark achievement badge"),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "View AWS certificate PDF" }),
+  ).toHaveAttribute("href", "/certifications/aws-certified-cloud-practitioner.pdf");
+  await expect(
+    page.getByRole("link", { name: "View verified badges on Credly" }),
+  ).toHaveAttribute("href", "https://www.credly.com/users/otshepeng-setuke/badges");
+  await expect(
+    page.getByRole("heading", {
+      name: "AWS Partner: Cloud Economics Essentials",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "AWS Partner: Sales Accredited" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "AWS Partner: Technical Accredited" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "View CodeSpace certificate PDF" }),
+  ).toHaveAttribute(
+    "href",
+    "/certifications/codespace-certificate-in-software-engineering.pdf",
+  );
+  for (const certificatePath of [
+    "/certifications/aws-certified-cloud-practitioner.pdf",
+    "/certifications/codespace-certificate-in-software-engineering.pdf",
+  ]) {
+    const response = await request.get(certificatePath);
+    await expect(response).toBeOK();
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+  }
+  await expect(
+    page.getByText("Course completed December 2023."),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Awarded January 2024"),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Chrome DevTools User" })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Badge information" }).first(),
+  ).toHaveAttribute(
+    "href",
+    "https://me.developers.google.com/badges/activity/chrome-devtools/code-whisperer",
+  );
+  await expect(
+    page.locator('a[href="https://g.dev/otshepengsetukework"]').first(),
+  ).toBeVisible();
+  await page
+    .getByText("More developer achievements and community activity")
+    .click();
+  await expect(page.getByText("Google Maps Platform Innovators")).toBeVisible();
+  await expect(
+    page.locator('a[href="https://g.dev/otshepengsetuke"]').first(),
+  ).toBeVisible();
+
+  await page.getByRole("link", { name: "Explore Software Diaries" }).click();
+  await expect(page).toHaveURL(/\/diaries$/);
+  await expect(
+    page.getByRole("heading", { name: "Software Diaries.", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "On the Other Side of the Table: Lessons from My First Hackathon as a Judge",
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("Submissions reviewed")).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /View Credify's announcement/ }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.linkedin.com/feed/update/urn:li:ugcPost:7521969399185125377/",
+  );
+  await expect(page.locator("iframe")).toHaveCount(4);
+  const postEmbeds = [
+    "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7535411148452524032",
+    "https://www.linkedin.com/embed/feed/update/urn:li:share:7353854057444270080",
+    "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536080615763419136",
+    "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7521969399185125377",
+  ];
+  for (const [index, embedUrl] of postEmbeds.entries()) {
+    await expect(page.locator("iframe").nth(index)).toHaveAttribute("src", embedUrl);
+  }
+  await expect(page.getByRole("link", { name: /View post on LinkedIn/ })).toHaveCount(4);
+
+  await page.goto("/");
+  await page.route("**/api/contact", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        ok: true,
+        message: "Thanks for your message. I'll be in touch.",
+      }),
+    });
+  });
+
+  const nameInput = page.getByLabel("Name");
+  const emailInput = page.getByRole("textbox", { name: "Email", exact: true });
+  const inquiryType = page.getByLabel("What would you like to discuss?");
+  const submitButton = page.getByRole("button", { name: "Send message" });
+  await expect(page.locator(".contact-form")).toHaveCSS(
+    "border-bottom-width",
+    "1px",
+  );
+  await expect(page.locator(".contact-links")).toHaveCSS(
+    "border-top-width",
+    "0px",
+  );
+  await expect(nameInput).toHaveCSS("height", "52px");
+  await expect(inquiryType).toHaveCSS("height", "52px");
+  await expect(inquiryType).not.toHaveCSS("border-color", "rgb(199, 88, 70)");
+  expect(
+    await submitButton.evaluate((element) => getComputedStyle(element).backgroundColor),
+  ).not.toBe(
+    await page
+      .locator(".contact-section")
+      .evaluate((element) => getComputedStyle(element).backgroundColor),
+  );
+  await submitButton.click();
+  await expect(nameInput).toHaveAttribute("aria-invalid", "true");
+  await expect(page.locator("#name-error")).toBeVisible();
+  await expect(nameInput).toHaveAttribute("aria-describedby", "name-error");
+  await expect(inquiryType).toHaveAttribute("aria-invalid", "true");
+  await expect(inquiryType).toHaveCSS("border-color", "rgb(199, 88, 70)");
+
+  await page.getByLabel("Name").fill("Test Sender");
+  await emailInput.fill("recruiter@test");
+  await page.getByLabel("What would you like to discuss?").selectOption("opportunity");
+  await page.getByLabel("Subject").fill("Engineering opportunity");
+  await page.getByLabel("Message").fill("This is an automated browser test.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(emailInput).toHaveJSProperty("validity.valid", false);
+  await expect(emailInput).toHaveAttribute("aria-invalid", "true");
+  await expect(page.locator("#email-error")).toBeVisible();
+  await expect(emailInput).toHaveAttribute(
+    "aria-describedby",
+    "email-hint email-error",
+  );
+  await expect(page.getByRole("status")).toHaveText(
+    "Please correct the marked fields and try again.",
+  );
+  await expect(emailInput).toHaveCSS(
+    "border-color",
+    "rgb(199, 88, 70)",
+  );
+
+  await emailInput.fill("sender@example.com");
+  await page.getByLabel("Subject").fill("Engineering opportunity");
+  await page.getByLabel("Message").fill("This is an automated browser test.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("button", { name: "Sending..." })).toBeDisabled();
+
+  await expect(page.getByRole("status")).toHaveText(
+    "Thanks for your message. I'll be in touch.",
+  );
+  await expect(page.getByLabel("Name")).toHaveValue("");
+
+  await page.unroute("**/api/contact");
+  await page.route("**/api/contact", async (route) => {
+    await route.fulfill({
+      status: 503,
+      contentType: "application/json",
+      body: JSON.stringify({
+        ok: false,
+        error: "The form is temporarily unavailable. Please email directly.",
+      }),
+    });
+  });
+  await page.getByLabel("Name").fill("Test Sender");
+  await page.getByRole("textbox", { name: "Email", exact: true }).fill("sender@example.com");
+  await page.getByLabel("What would you like to discuss?").selectOption("technical");
+  await page.getByLabel("Subject").fill("Technical conversation");
+  await page.getByLabel("Message").fill("This is an automated browser test.");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("status")).toHaveText(
+    "The form is temporarily unavailable. Please email directly.",
+  );
+  await expect(page.getByLabel("Name")).toHaveValue("Test Sender");
+  await expect(emailInput).toHaveValue("sender@example.com");
+  await expect(page.getByLabel("What would you like to discuss?")).toHaveValue(
+    "technical",
+  );
+  await expect(page.getByLabel("Subject")).toHaveValue("Technical conversation");
+  await expect(page.getByLabel("Message")).toHaveValue(
+    "This is an automated browser test.",
+  );
+
+  await page.unroute("**/api/contact");
+  await page.route("**/api/contact", async (route) => {
+    await route.fulfill({
+      status: 400,
+      contentType: "application/json",
+      body: JSON.stringify({
+        ok: false,
+        error: "Please correct the marked fields and try again.",
+        fieldErrors: { email: "Enter a work email address." },
+      }),
+    });
+  });
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("status")).toHaveText(
+    "Please correct the marked fields and try again.",
+  );
+  await expect(page.locator("#email-error")).toHaveText(
+    "Enter a work email address.",
+  );
+  await expect(emailInput).toHaveAttribute("aria-invalid", "true");
+  await expect(emailInput).toHaveValue("sender@example.com");
+
+  await expect(
+    page.getByRole("link", { name: "Compose in Gmail" }),
+  ).toHaveAttribute(
+    "href",
+    "https://mail.google.com/mail/?view=cm&fs=1&to=or.setuke%40gmail.com&su=Portfolio%20inquiry",
+  );
+  await expect(page.getByRole("link", { name: "Use your email app" })).toHaveAttribute(
+    "href",
+    /^mailto:or\.setuke@gmail\.com\?subject=/,
+  );
+  await expect(page.getByRole("link", { name: "View LinkedIn profile" })).toHaveAttribute(
+    "href",
+    "https://www.linkedin.com/in/otshepeng-setuke",
+  );
+  await expect(page.getByRole("link", { name: "Message me on LinkedIn" })).toHaveAttribute(
+    "href",
+    "https://www.linkedin.com/messaging/thread/new/?recipientUrns=List%28ACoAACZOiywBt3EWwsUr1Ixk48WOr5FWPojGdj0%29",
+  );
+
+  expect(
+    await page.locator("body").evaluate((body) => body.scrollWidth <= window.innerWidth),
+  ).toBeTruthy();
+  expect(
+    await page.locator(".diagram-steps li").evaluateAll((nodes) =>
+      nodes.every((node) => node.scrollWidth <= node.clientWidth),
+    ),
+  ).toBeTruthy();
+});
+
+test("mobile navigation opens the Diaries route and returns home", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  await page.getByText("Menu", { exact: true }).click();
+  await expect(
+    page.getByRole("navigation", { name: "Mobile navigation" }),
+  ).toBeVisible();
+  await page
+    .getByRole("navigation", { name: "Mobile navigation" })
+    .getByRole("link", { name: "Diaries — articles and posts" })
+    .click();
+  await expect(page).toHaveURL(/\/diaries$/);
+  await page.getByRole("link", { name: "Back to portfolio" }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("résumé can be viewed and downloaded without private phone details", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("link", { name: "Download résumé" }),
+  ).toHaveAttribute("href", "/resume/Otshepeng-Setuke-Resume.pdf");
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Download résumé" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("Otshepeng-Setuke-Resume.pdf");
+  await page.goto("/");
+  await page.getByRole("link", { name: "View résumé" }).click();
+  await expect(page).toHaveURL(/\/resume$/);
+  await expect(
+    page.getByRole("link", { name: "Download résumé PDF" }),
+  ).toHaveAttribute("href", "/resume/Otshepeng-Setuke-Resume.pdf");
+  await expect(page.getByText("+27 67 167 1820")).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Technical capabilities" }),
+  ).toBeVisible();
+});
+
+test("homepage and editorial page pass automated accessibility checks", async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  for (const path of ["/", "/diaries"]) {
+    await page.goto(path);
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  }
+});
+
+test("legacy about detail URLs redirect to the About section", async ({
+  page,
+  request,
+}) => {
+  for (const path of [
+    "/aboutme/tech-skills",
+    "/aboutme/education",
+  ]) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect([307, 308]).toContain(response.status());
+  }
+
+  await page.goto("/aboutme/tech-skills");
+  await expect(page).toHaveURL(/\/#about$/);
+  await expect(
+    page.getByRole("heading", {
+      name: "Where product thinking meets engineering practice.",
+    }),
+  ).toBeVisible();
+});

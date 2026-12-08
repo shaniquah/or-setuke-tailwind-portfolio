@@ -1,0 +1,63 @@
+name: Portfolio v2 checks
+
+on:
+  push:
+    branches:
+      - feature/portfolio-2.0
+    paths:
+      - "portfolio-v2/**"
+      - ".github/workflows/portfolio-v2.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "portfolio-v2/**"
+      - ".github/workflows/portfolio-v2.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-v2-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: portfolio-v2
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: portfolio-v2/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Check TypeScript
+        run: npm run typecheck
+
+      - name: Check lint
+        run: npm run lint
+
+      - name: Run mocked contact API tests
+        run: npm run test:unit
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Run desktop, mobile, and axe tests
+        run: npm run test:e2e
+
+      - name: Build production application
+        run: npm run build

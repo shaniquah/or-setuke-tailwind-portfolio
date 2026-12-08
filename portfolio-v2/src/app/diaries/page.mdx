@@ -1,0 +1,134 @@
+import {
+  linkedinArticles,
+  linkedinPosts,
+} from "../../content/profile";
+import Link from "next/link";
+
+export const metadata = {
+  title: "Software Diaries | Otshepeng Setuke",
+  description: "Writing and LinkedIn posts on product engineering and building dependable software.",
+};
+
+<main className="diary-page">
+  <header className="diary-masthead">
+    <Link className="diary-back-link" href="/">
+      ← Otshepeng Setuke
+    </Link>
+    <div className="eyebrow">A field journal · Cape Town</div>
+    <h1>Software<br /><em>Diaries.</em></h1>
+    <div className="diary-intro">
+      Notes on the decisions behind useful software: the product questions,
+      engineering trade-offs and careful delivery that happen beyond the code.
+    </div>
+  </header>
+
+  <section className="diary-feature" aria-labelledby="diary-feature-title">
+    <div className="diary-feature-copy">
+      <div className="eyebrow">Latest edition · Special edition</div>
+      <h2 id="diary-feature-title">{linkedinArticles[1].title}</h2>
+      <div>
+        A reflection on serving as a judge at the Credify3 System Thinking
+        Challenge—and what evaluating other builders revealed about engineering
+        judgment, systems thinking and my own practice.
+      </div>
+      <dl className="diary-metrics">
+        <div>
+          <dt>Submissions reviewed</dt>
+          <dd>30</dd>
+        </div>
+        <div>
+          <dt>Judging panel</dt>
+          <dd>5</dd>
+        </div>
+        <div>
+          <dt>Evaluation dimensions</dt>
+          <dd>6</dd>
+        </div>
+      </dl>
+      <div className="diary-feature-links">
+        <a
+          className="diary-feature-primary"
+          href={linkedinArticles[1].href}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          Read the special edition <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={linkedinPosts[3].href}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          View Credify&apos;s announcement <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+    <div className="diary-feature-art" aria-hidden="true">
+      <span>SOFTWARE DIARIES</span>
+      <strong>30</strong>
+      <span>SUBMISSIONS<br />REVIEWED</span>
+      <span>SPECIAL EDITION</span>
+    </div>
+  </section>
+
+  <section className="diary-archive" aria-labelledby="diary-archive-title">
+    <div>
+      <div className="eyebrow">From the archive · Vol. 01</div>
+      <h2 id="diary-archive-title">Beyond the Code</h2>
+      <div>
+        What building real products has taught me about engineering in the age
+        of AI.
+      </div>
+    </div>
+    <a
+      className="diary-archive-link"
+      href={linkedinArticles[0].href}
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      Read the first edition <span aria-hidden="true">↗</span>
+    </a>
+  </section>
+
+  <section className="diary-posts" aria-labelledby="diary-posts-title">
+    <div className="diary-section-heading">
+      <p className="eyebrow">Embedded from LinkedIn</p>
+      <h2 id="diary-posts-title">The posts behind the stories</h2>
+    </div>
+    <div className="diary-post-grid">
+      {linkedinPosts.map((post) => (
+        <article className="diary-post" key={post.id}>
+          <header>
+            <p className="eyebrow">{post.publisher}</p>
+            <h3>{post.title}</h3>
+          </header>
+          <iframe
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            src={post.embedUrl}
+            title={`${post.title} — LinkedIn post by ${post.publisher}`}
+          />
+          <a
+            className="diary-post-link"
+            href={post.href}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            View post on LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <footer className="diary-footer">
+    <Link href="/">← Back to portfolio</Link>
+    <a
+      href="https://www.linkedin.com/in/otshepeng-setuke"
+      rel="noopener noreferrer"
+      target="_blank"
+    >
+      Follow the journal on LinkedIn <span aria-hidden="true">↗</span>
+    </a>
+  </footer>
+</main>
