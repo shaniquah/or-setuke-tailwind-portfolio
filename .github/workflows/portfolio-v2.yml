@@ -3,7 +3,7 @@ name: Portfolio v2 checks
 on:
   push:
     branches:
-      - feature/portfolio-2.0
+      - main
     paths:
       - "portfolio-v2/**"
       - ".github/workflows/portfolio-v2.yml"
