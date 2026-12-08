@@ -327,7 +327,10 @@ test("résumé can be viewed and downloaded without private phone details", asyn
   await expect(
     page.getByRole("link", { name: "Download résumé PDF" }),
   ).toHaveAttribute("href", "/resume/Otshepeng-Setuke-Resume.pdf");
-  await expect(page.getByText("+27 67 167 1820")).toHaveCount(0);
+  // Check the public résumé for telephone contact details without storing private data.
+  await expect(page.locator('main a[href^="tel:"]')).toHaveCount(0);
+  const resumeText = await page.locator("main").innerText();
+  expect(resumeText).not.toMatch(/(?:\+27|0027|\b0)[\s().-]*(?:\d[\s().-]*){9}(?!\d)/);
   await expect(
     page.getByRole("heading", { name: "Technical capabilities" }),
   ).toBeVisible();
