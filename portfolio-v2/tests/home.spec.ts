@@ -261,6 +261,7 @@ test("portfolio navigation and contact form", async ({ page, request }) => {
   );
   await expect(emailInput).toHaveAttribute("aria-invalid", "true");
   await expect(emailInput).toHaveValue("sender@example.com");
+  await expect(emailInput).toBeFocused();
 
   await expect(
     page.getByRole("link", { name: "Compose in Gmail" }),
@@ -413,5 +414,36 @@ test("credential and editorial components reflow at narrow widths", async ({ pag
     if (width <= 760) {
       expect(await page.locator(".diaries-layout").evaluate(node => getComputedStyle(node).gridTemplateColumns.split(" ").length)).toBe(1);
     }
+  }
+});
+
+test("contact form rejects concurrent submissions without sending real mail", async ({ page }) => {
+  await page.goto("/");
+  let requests = 0;
+  let release: () => void = () => {};
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/api/contact", async route => {
+    requests += 1;
+    await pending;
+    await route.fulfill({ status: 200, json: { ok: true, message: "Test complete." } });
+  });
+  try {
+    await page.getByLabel("Name").fill("Test Sender");
+    await page.getByRole("textbox", { name: "Email", exact: true }).fill("test+qa@example.com");
+    await page.getByLabel("What would you like to discuss?").selectOption("technical");
+    await page.getByLabel("Subject").fill("Regression test");
+    await page.getByLabel("Message").fill("Synthetic test; no email is sent.");
+    await page.locator("form.contact-form").evaluate(form => {
+      const element = form as HTMLFormElement;
+      element.requestSubmit();
+      element.requestSubmit();
+    });
+    await expect(page.getByRole("button", { name: "Sending..." })).toBeDisabled();
+    await expect.poll(() => requests).toBe(1);
+    release();
+    await expect(page.getByRole("status")).toHaveText("Test complete.");
+    expect(requests).toBe(1);
+  } finally {
+    release();
   }
 });
