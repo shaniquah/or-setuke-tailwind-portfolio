@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { CaseStudyVisual } from "./case-study-visual";
 import { ContactForm } from "./contact-form";
+import { MobileNavigation } from "./mobile-navigation";
 import {
   achievements,
   competencies,
@@ -111,7 +112,7 @@ export default function Home() {
       </a>
       <header className="site-header">
         <div className="shell header-inner">
-          <Link className="brand" href="/" aria-label={`${profile.name} home`}>
+          <Link className="brand" href="/" aria-label={`${profile.name} ${profile.role} — home`}>
             <strong>{profile.name}</strong>
             <span>{profile.role}</span>
           </Link>
@@ -133,7 +134,7 @@ export default function Home() {
               ),
             )}
           </nav>
-          <details className="mobile-menu">
+          <MobileNavigation>
             <summary>
               <span className="menu-icon" aria-hidden="true">
                 <span />
@@ -159,7 +160,7 @@ export default function Home() {
                 ),
               )}
             </nav>
-          </details>
+          </MobileNavigation>
         </div>
       </header>
 
