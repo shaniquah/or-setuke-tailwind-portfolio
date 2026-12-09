@@ -340,10 +340,10 @@ test("homepage and editorial page pass automated accessibility checks", async ({
   page,
 }) => {
   test.setTimeout(60_000);
-  for (const path of ["/", "/diaries"]) {
+  for (const path of ["/", "/diaries", "/resume"]) {
     await page.goto(path);
     const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
     expect(results.violations).toEqual([]);
   }
@@ -368,4 +368,50 @@ test("legacy about detail URLs redirect to the About section", async ({
       name: "Where product thinking meets engineering practice.",
     }),
   ).toBeVisible();
+});
+
+test("historical resume redirects to the current public PDF", async ({ request }) => {
+  const response = await request.get("/resume-download/FullStack_JS_Software_Dev_Intern_Resume.pdf", { maxRedirects: 0 });
+  expect(response.status()).toBe(308);
+  expect(response.headers().location).toBe("/resume/Otshepeng-Setuke-Resume.pdf");
+  const pdf = await request.get(response.headers().location);
+  expect(pdf.ok()).toBeTruthy();
+  expect(pdf.headers()["content-type"]).toContain("application/pdf");
+});
+
+test("missing routes offer recovery navigation", async ({ page }) => {
+  const response = await page.goto("/sovereign-regression-missing-route");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("link", { name: "View résumé" })).toBeVisible();
+  await page.getByRole("link", { name: "Back to portfolio" }).click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("mobile navigation closes on selection and Escape", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const menu = page.locator(".mobile-menu");
+  const summary = menu.locator("summary");
+  await summary.click();
+  await menu.getByRole("link", { name: "Contact", exact: true }).click();
+  await expect(page).toHaveURL(/#contact$/);
+  await expect(menu).not.toHaveAttribute("open", "");
+  await summary.click();
+  await menu.getByRole("link", { name: "About", exact: true }).focus();
+  await page.keyboard.press("Escape");
+  await expect(menu).not.toHaveAttribute("open", "");
+  await expect(summary).toBeFocused();
+});
+
+test("credential and editorial components reflow at narrow widths", async ({ page }) => {
+  for (const width of [320, 390, 768, 1024]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    expect(await page.locator(".credential, .credential-copy, .diaries-layout, .diaries-layout > *").evaluateAll(nodes =>
+      nodes.every(node => node.scrollWidth <= node.clientWidth + 1)
+    )).toBeTruthy();
+    if (width <= 760) {
+      expect(await page.locator(".diaries-layout").evaluate(node => getComputedStyle(node).gridTemplateColumns.split(" ").length)).toBe(1);
+    }
+  }
 });
