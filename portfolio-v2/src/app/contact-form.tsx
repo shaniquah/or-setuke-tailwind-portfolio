@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 
 import {
   contactInquiryTypeSchema,
@@ -22,6 +22,7 @@ function isContactField(value: string): value is ContactField {
 }
 
 export function ContactForm() {
+  const inFlight = useRef(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState("");
   const [fieldErrors, setFieldErrors] = useState<
@@ -43,7 +44,9 @@ export function ContactForm() {
 
     setFieldErrors((previous) => ({
       ...previous,
-      [control.name]: control.validationMessage,
+      [control.name]: control.name === "email" && control.validity.patternMismatch
+        ? "Enter a complete email address, for example name@example.com."
+        : control.validationMessage,
     }));
     setStatus("Please correct the marked fields and try again.");
   }
@@ -60,6 +63,7 @@ export function ContactForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (inFlight.current) return;
     const form = event.currentTarget;
     setStatus("");
     setFieldErrors({});
@@ -74,6 +78,7 @@ export function ContactForm() {
       return;
     }
 
+    inFlight.current = true;
     setIsSubmitting(true);
     const payload: ContactRequest = {
       name: String(formData.get("name") ?? ""),
@@ -98,13 +103,20 @@ export function ContactForm() {
         form.reset();
       } else if (!result.data.ok) {
         setStatus(result.data.error);
-        setFieldErrors(result.data.fieldErrors ?? {});
+        const errors = result.data.fieldErrors ?? {};
+        setFieldErrors(errors);
+        const first = contactFields.find((field) => errors[field]);
+        if (first) {
+          const control = form.elements.namedItem(first);
+          if (control instanceof HTMLElement) control.focus();
+        }
       } else {
         setStatus("Your message could not be sent. Please email directly.");
       }
     } catch {
       setStatus("The contact service is unavailable. Please email directly.");
     } finally {
+      inFlight.current = false;
       setIsSubmitting(false);
     }
   }
@@ -172,7 +184,7 @@ export function ContactForm() {
             placeholder="you@example.com"
             onChange={() => clearFieldError("email")}
           />
-          <small id="email-hint">Use a valid email address so I can reply.</small>
+          <small id="email-hint">Use a complete email address, such as name@example.com.</small>
           {fieldErrors.email ? (
             <small className="field-error" id="email-error">
               {fieldErrors.email}
