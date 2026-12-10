@@ -375,7 +375,9 @@ test("historical resume redirects to the current public PDF", async ({ request }
   const response = await request.get("/resume-download/FullStack_JS_Software_Dev_Intern_Resume.pdf", { maxRedirects: 0 });
   expect(response.status()).toBe(308);
   expect(response.headers().location).toBe("/resume/Otshepeng-Setuke-Resume.pdf");
-  const pdf = await request.get(response.headers().location);
+  const location = response.headers().location;
+  if (!location) throw new Error("Missing résumé redirect Location header");
+  const pdf = await request.get(location);
   expect(pdf.ok()).toBeTruthy();
   expect(pdf.headers()["content-type"]).toContain("application/pdf");
 });
