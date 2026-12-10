@@ -1825,3 +1825,12 @@ summary:focus-visible, select:focus-visible { outline: 3px solid var(--bronze); 
 .case-study-flow li { border-top: 2px solid var(--bronze); background: var(--porcelain); padding: 20px; min-width: 0; }
 .case-study-flow strong { display: block; }
 .case-study-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--bronze); }
+
+/* Print: permit sections to flow while keeping headings and role entries together. */
+@media print {
+  @page { size: A4; margin: 14mm 15mm; }
+  .resume-document section { break-inside: auto; margin-top: 14px; }
+  .resume-document section h2, .resume-document h3 { break-after: avoid; }
+  .resume-document .resume-role, .resume-skills > div { break-inside: avoid; }
+  .resume-document p, .resume-document li { orphans: 2; widows: 2; }
+}

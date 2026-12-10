@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { profile, experience, competencies, achievements } from "../../content/profile";
+import { profile, experience, competencies, achievements, work } from "../../content/profile";
 import { PrintButton } from "./print-button";
 
 export const metadata: Metadata = {
@@ -82,6 +82,17 @@ export default function ResumePage() {
                   <li key={highlight}>{highlight}</li>
                 ))}
               </ul>
+            </article>
+          ))}
+        </section>
+
+        <section>
+          <h2>Independent engineering</h2>
+          {work.filter(entry => !entry.featured).map(entry => (
+            <article className="resume-role" key={entry.id}>
+              <h3>{entry.title}</h3>
+              <p>{entry.category} — {entry.description}</p>
+              <ul>{entry.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
             </article>
           ))}
         </section>

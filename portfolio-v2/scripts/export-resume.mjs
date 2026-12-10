@@ -43,6 +43,8 @@ try {
   await page.emulateMedia({ media: "print" });
   await page.pdf({
     path: output,
+    tagged: true,
+    outline: true,
     format: "A4",
     printBackground: true,
     preferCSSPageSize: true,
