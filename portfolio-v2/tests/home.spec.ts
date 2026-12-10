@@ -468,3 +468,21 @@ test("contact form rejects concurrent submissions without sending real mail", as
   await expect(await request.get("/robots.txt")).toBeOK();
   await expect(await request.get("/sitemap.xml")).toBeOK();
 });
+
+test("complete engineering inventory remains discoverable on demand", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Full-stack product engineering" })).toBeVisible();
+  const inventory = page.locator(".technical-inventory");
+  await expect(inventory.locator(".capability-row")).toHaveCount(8);
+  await expect(inventory.locator(".capability-row").first()).toBeHidden();
+  await inventory.locator("summary").click();
+  await expect(inventory.locator(".capability-row").last()).toBeVisible();
+  await inventory.locator("summary").click();
+  await expect(inventory.locator(".capability-row").first()).toBeHidden();
+});
+test("credential classifications preserve all existing credentials", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".credential-group")).toHaveCount(3);
+  await expect(page.locator(".credential-group .credential")).toHaveCount(7);
+  await expect(page.getByRole("region", { name: "Certification & education" })).toBeVisible();
+});

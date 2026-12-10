@@ -258,8 +258,15 @@ export default function Home() {
           <div className="shell section">
             <div className="section-heading">
               <p className="eyebrow">02 / Engineering</p>
-              <h2>Tools I work with, and where I use them.</h2>
+              <h2>Engineering capabilities, grounded in practice.</h2>
             </div>
+            <div className="practice-grid">
+              <article><p className="eyebrow">01 / Build</p><h3>Full-stack product engineering</h3><p>Business workflows, multi-tenant SaaS, reactive interfaces and data integrations.</p><p className="practice-stack">PHP · Laravel · Livewire · Filament · React</p></article>
+              <article><p className="eyebrow">02 / Connect</p><h3>Applied intelligence &amp; integration</h3><p>AI-assisted workflows, external APIs, real-time collaboration and human-controlled automation.</p><p className="practice-stack">AWS · Bedrock · OAuth 2.0 · n8n</p></article>
+              <article><p className="eyebrow">03 / Deliver</p><h3>Quality &amp; reliable delivery</h3><p>Regression testing, release readiness, troubleshooting and stakeholder enablement.</p><p className="practice-stack">Dusk · PHPUnit · Pest · GitHub Actions</p></article>
+            </div>
+            <details className="technical-inventory">
+              <summary>Explore complete technical capabilities</summary>
             <div className="capability-list">
               {competencies.map((capability, index) => (
                 <article className="capability-row" key={capability.id}>
@@ -280,6 +287,7 @@ export default function Home() {
                 </article>
               ))}
             </div>
+            </details>
           </div>
         </section>
 
@@ -338,8 +346,15 @@ export default function Home() {
               <p className="eyebrow">04 / Credentials</p>
               <h2>Learning, practice and recognition.</h2>
             </div>
-            <div className="credential-gallery">
-              {credentials.map((credential) => (
+            {[
+              { title: "Certification & education", items: credentials.filter(c => c.category === "Professional certification" || c.category === "Education") },
+              { title: "Professional training & accreditation", items: credentials.filter(c => c.category.startsWith("AWS Partner")) },
+              { title: "Developer achievements", items: credentials.filter(c => c.category === "GitHub achievement") },
+            ].map(group => (
+            <section className="credential-group" key={group.title} aria-label={group.title}>
+              <h3 className="credential-group-title">{group.title}</h3>
+              <div className="credential-gallery">
+              {group.items.map((credential) => (
                 <article
                   className={`credential credential--${credential.mark}`}
                   key={credential.id}
@@ -405,7 +420,9 @@ export default function Home() {
                   </div>
                 </article>
               ))}
-            </div>
+              </div>
+            </section>
+            ))}
             <div className="developer-achievements">
               <div className="developer-achievements-heading">
                 <p className="eyebrow">Google Developer Program</p>
@@ -514,7 +531,7 @@ export default function Home() {
                 Follow on LinkedIn
               </a>
             </div>
-            <Link className="diaries-issue" href="/diaries">
+            <Link className="diaries-issue" href="/diaries#hackathon-judge">
               <span>SOFTWARE DIARIES · SPECIAL EDITION</span>
               <strong>30</strong>
               <span>submissions reviewed</span>

@@ -1834,3 +1834,35 @@ summary:focus-visible, select:focus-visible { outline: 3px solid var(--bronze); 
   .resume-document .resume-role, .resume-skills > div { break-inside: avoid; }
   .resume-document p, .resume-document li { orphans: 2; widows: 2; }
 }
+
+/* Sovereign editorial hierarchy: concise capability overview, complete inventory on demand. */
+.practice-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(20px,3vw,42px); margin-block: 28px 36px; }
+.practice-grid article { min-width: 0; border-top: 2px solid var(--champagne); padding-block: 20px; }
+.practice-grid h3 { font-size: clamp(24px,2.7vw,34px); line-height: 1.18; }
+.practice-grid article > p:not(.eyebrow) { color: var(--ivory); }
+.practice-grid .practice-stack { font-size: 13px; color: var(--champagne); margin-top: 18px; font-weight: 700; }
+.technical-inventory { border-block: 1px solid #66594a; }
+.technical-inventory > summary { cursor: pointer; padding-block: 16px; min-height: 48px; color: var(--champagne); font-weight: 700; }
+.dark summary:focus-visible { outline-color: var(--champagne); }
+.credential-group { margin-block: 28px 36px; }
+.credential-group-title { font-size: clamp(23px,2.5vw,30px); margin-bottom: 16px; }
+.credential-group .credential-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.credential-group:nth-of-type(2) .credential-gallery { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.credential { align-items: flex-start; min-width: 0; }
+.credential-copy { min-width: 0; flex: 1; }
+.credential-copy h3 { overflow-wrap: anywhere; }
+.hero { gap: clamp(32px,5vw,76px); }
+.hero-portrait { transform: none; }
+.hero-portrait img { filter: none; }
+@media (max-width: 1100px) {
+  .credential-group:nth-of-type(2) .credential-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .practice-grid, .credential-group .credential-gallery, .credential-group:nth-of-type(2) .credential-gallery { grid-template-columns: minmax(0,1fr); }
+  .practice-grid { gap: 8px; }
+  .hero { gap: 0 16px; }
+  .credential { flex-wrap: nowrap; }
+}
+@media (max-width: 360px) {
+  .credential { flex-wrap: wrap; }
+}
