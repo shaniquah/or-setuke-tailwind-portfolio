@@ -1812,3 +1812,16 @@ summary:focus-visible, select:focus-visible { outline: 3px solid var(--bronze); 
   .hero-copy .actions { grid-row: 5; }
   .editorial-embed iframe { height: 430px; }
 }
+
+/* Editorial metrics now sit on the light catalogue surface. */
+.editorial-entry .diary-metrics dt { color: var(--muted); }
+.editorial-entry .diary-metrics dd { color: var(--bronze); }
+.editorial-entry .diary-metrics { border-color: var(--line); }
+.case-study-page { max-width: 960px; }
+.case-study-page h1 { font-family: Georgia, serif; font-size: clamp(36px, 6vw, 70px); line-height: 1.12; }
+.case-study-page h2 { font-family: Georgia, serif; font-size: clamp(24px, 4vw, 38px); margin-bottom: 12px; }
+.case-study-page section { margin-block: 36px; }
+.case-study-flow { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: 12px; list-style: none; padding: 0; }
+.case-study-flow li { border-top: 2px solid var(--bronze); background: var(--porcelain); padding: 20px; min-width: 0; }
+.case-study-flow strong { display: block; }
+.case-study-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--bronze); }

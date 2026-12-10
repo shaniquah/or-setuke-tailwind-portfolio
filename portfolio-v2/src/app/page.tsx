@@ -243,6 +243,7 @@ export default function Home() {
                   </p>
                   <h3>{entry.title}</h3>
                   <p>{entry.description}</p>
+                  {entry.id === "public-sector" ? <Link className="case-study-link" href="/work/education-workflows">Explore the education workflow case study</Link> : null}
                   <ul>
                     {entry.highlights.map((highlight) => (
                       <li key={highlight}>{highlight}</li>

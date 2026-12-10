@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Résumé | Otshepeng Setuke",
   description: "Public professional résumé for Otshepeng Setuke.",
   robots: { index: false, follow: false },
+  alternates: { canonical: "/resume" },
 };
 
 export default function ResumePage() {

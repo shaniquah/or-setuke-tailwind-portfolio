@@ -452,3 +452,19 @@ test("contact form rejects concurrent submissions without sending real mail", as
     release();
   }
 });
+
+ test("education case study is discoverable and has recovery navigation", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Explore the education workflow case study" }).click();
+  await expect(page).toHaveURL(/\/work\/education-workflows$/);
+  await expect(page.getByRole("heading", { name: "159 schools supported" })).toBeVisible();
+  await page.getByRole("link", { name: "Back to selected work" }).click();
+  await expect(page).toHaveURL(/#work$/);
+});
+ test("canonical metadata and crawler routes exist", async ({ page, request }) => {
+  await page.goto("/diaries");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://or-setuke.vercel.app/diaries");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  await expect(await request.get("/robots.txt")).toBeOK();
+  await expect(await request.get("/sitemap.xml")).toBeOK();
+});
