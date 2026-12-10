@@ -6,7 +6,8 @@
 **PR:** [#2 — Portfolio 2.1 — The Sovereign Edition](https://github.com/shaniquah/or-setuke-tailwind-portfolio/pull/2)  
 **PR state:** Open, draft, unmerged  
 **PR base SHA:** `62bd1f5efef4155395d571aab71e14b3e6c5a0a9`  
-**Latest verified PR head:** `becfddb5f2e6c760f92c4059f63b872161ae8862`  
+**Last verified application-code checkpoint:** `becfddb5f2e6c760f92c4059f63b872161ae8862`  
+**Current feature head after documentation handover:** `bae9aa481b2fb48f8b0519d0466cab5a19281951` (documentation-only; no application source changed)  
 **Latest reported successful CI run:** [48597025776](https://github.com/shaniquah/or-setuke-tailwind-portfolio/actions/runs/48597025776)  
 **Development preview:** https://or-setuke-portfolio-kmzs1obkc-otshepeng-setukes-projects.vercel.app/  
 **Production baseline:** https://or-setuke.vercel.app/
@@ -32,7 +33,7 @@ Always re-query GitHub before acting; these values are a checkpoint, not permiss
 
 ## CI baseline
 
-The latest reported PR workflow run `48597025776` completed successfully on `becfddb`. The pipeline includes locked dependency installation, production dependency audit, TypeScript, ESLint, Vitest, Playwright desktop/mobile with axe, and production build. Re-check current status before treating it as green.
+The latest reported application-code PR workflow run `48597025776` completed successfully on `becfddb`. The subsequent `bae9aa4` commit adds only public-safe handover documentation and repository agent instructions; it does not change application source. Re-check whether path filters triggered a workflow for that documentation-only commit. The pipeline includes locked dependency installation, production dependency audit, TypeScript, ESLint, Vitest, Playwright desktop/mobile with axe, and production build. Re-check current status before treating it as green.
 
 The PR description is stale and describes only the foundation increment. This document and the comparative UAT report supersede it.
 
