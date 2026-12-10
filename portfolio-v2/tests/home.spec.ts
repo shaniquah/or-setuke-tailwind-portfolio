@@ -26,6 +26,7 @@ test("portfolio navigation and contact form", async ({ page, request }) => {
     page.getByRole("heading", { name: "Systems shaped around real work." }),
   ).toBeVisible();
   await expect(page.getByText("Sovereign OS")).toBeVisible();
+  await page.locator(".technical-inventory > summary").click();
   await expect(page.getByText("Meilisearch", { exact: true })).toBeVisible();
   await expect(page.getByText("Infrastructure familiarity")).toBeVisible();
   await expect(page.getByText("PHPUnit", { exact: true })).toBeVisible();
