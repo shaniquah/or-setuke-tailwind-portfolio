@@ -191,7 +191,7 @@ test("portfolio navigation and contact form", async ({ page, request }) => {
     "aria-describedby",
     "email-hint email-error",
   );
-  await expect(page.getByRole("status")).toHaveText(
+  await expect(page.locator(".contact-form").getByRole("status")).toHaveText(
     "Please correct the marked fields and try again.",
   );
   await expect(emailInput).toHaveCSS(
@@ -205,7 +205,7 @@ test("portfolio navigation and contact form", async ({ page, request }) => {
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByRole("button", { name: "Sending..." })).toBeDisabled();
 
-  await expect(page.getByRole("status")).toHaveText(
+  await expect(page.locator(".contact-form").getByRole("status")).toHaveText(
     "Thanks for your message. I'll be in touch.",
   );
   await expect(page.getByLabel("Name")).toHaveValue("");
@@ -227,7 +227,7 @@ test("portfolio navigation and contact form", async ({ page, request }) => {
   await page.getByLabel("Subject").fill("Technical conversation");
   await page.getByLabel("Message").fill("This is an automated browser test.");
   await page.getByRole("button", { name: "Send message" }).click();
-  await expect(page.getByRole("status")).toHaveText(
+  await expect(page.locator(".contact-form").getByRole("status")).toHaveText(
     "The form is temporarily unavailable. Please email directly.",
   );
   await expect(page.getByLabel("Name")).toHaveValue("Test Sender");
@@ -253,7 +253,7 @@ test("portfolio navigation and contact form", async ({ page, request }) => {
     });
   });
   await page.getByRole("button", { name: "Send message" }).click();
-  await expect(page.getByRole("status")).toHaveText(
+  await expect(page.locator(".contact-form").getByRole("status")).toHaveText(
     "Please correct the marked fields and try again.",
   );
   await expect(page.locator("#email-error")).toHaveText(
@@ -443,7 +443,7 @@ test("contact form rejects concurrent submissions without sending real mail", as
     await expect(page.getByRole("button", { name: "Sending..." })).toBeDisabled();
     await expect.poll(() => requests).toBe(1);
     release();
-    await expect(page.getByRole("status")).toHaveText("Test complete.");
+    await expect(page.locator(".contact-form").getByRole("status")).toHaveText("Test complete.");
     expect(requests).toBe(1);
   } finally {
     release();
