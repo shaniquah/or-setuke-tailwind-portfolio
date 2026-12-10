@@ -7,7 +7,7 @@
 **PR state:** Open, draft, unmerged  
 **PR base SHA:** `62bd1f5efef4155395d571aab71e14b3e6c5a0a9`  
 **Last verified application-code checkpoint:** `becfddb5f2e6c760f92c4059f63b872161ae8862`  
-**Current feature head after documentation handover:** `bae9aa481b2fb48f8b0519d0466cab5a19281951` (documentation-only; no application source changed)  
+**Handover:** Public-safe repository instructions and four persistent project handover documents were added in documentation-only commits. No application source changed. Always query the live feature-branch HEAD before syncing.  
 **Latest reported successful CI run:** [48597025776](https://github.com/shaniquah/or-setuke-tailwind-portfolio/actions/runs/48597025776)  
 **Development preview:** https://or-setuke-portfolio-kmzs1obkc-otshepeng-setukes-projects.vercel.app/  
 **Production baseline:** https://or-setuke.vercel.app/
