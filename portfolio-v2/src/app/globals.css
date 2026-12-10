@@ -1779,3 +1779,13 @@ h3 {
     flex: 1 1 180px;
   }
 }
+
+/* Keep adjacent credential actions independently operable. */
+.credential-copy a {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  width: fit-content;
+  max-width: 100%;
+  padding-block: 3px;
+}
