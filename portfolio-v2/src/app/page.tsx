@@ -173,6 +173,7 @@ export default function Home() {
               <br />
               <em>beyond the code.</em>
             </h1>
+            <p className="hero-positioning">Product Engineer · Full-stack SaaS · Applied AI · AWS Cloud</p>
             <p className="lead">
               Building useful products through thoughtful engineering,
               dependable systems and careful delivery.

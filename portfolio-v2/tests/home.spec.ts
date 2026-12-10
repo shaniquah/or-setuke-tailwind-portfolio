@@ -124,11 +124,14 @@ test("portfolio navigation and contact form", async ({ page, request }) => {
     "href",
     "https://www.linkedin.com/feed/update/urn:li:ugcPost:7521969399185125377/",
   );
+  await expect(page.locator(".editorial-entry")).toHaveCount(5);
+  await expect(page.getByRole("heading", { name: "The Human Bottleneck in Agentic Engineering" })).toBeVisible();
+  for (const disclosure of await page.locator(".editorial-embed summary").all()) await disclosure.click();
   await expect(page.locator("iframe")).toHaveCount(4);
   const postEmbeds = [
+    "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536080615763419136",
     "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7535411148452524032",
     "https://www.linkedin.com/embed/feed/update/urn:li:share:7353854057444270080",
-    "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536080615763419136",
     "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7521969399185125377",
   ];
   for (const [index, embedUrl] of postEmbeds.entries()) {
