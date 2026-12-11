@@ -1,6 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-export const metadata: Metadata = { title: "Education workflows | Otshepeng Setuke", description: "An engineering case study in education document workflows.", alternates: { canonical: "/work/education-workflows" } };
+import { editorialMetadata } from "../../../lib/site-metadata";
+
+export const metadata = editorialMetadata(
+  "/work/education-workflows",
+  "Education workflows | Otshepeng Setuke",
+  "An engineering case study in education document workflows.",
+);
 export default function EducationWorkflows() {
   return <main className="shell section case-study-page">
     <Link className="case-study-link" href="/#work">Back to selected work</Link>

@@ -112,8 +112,8 @@ export default function Home() {
       </a>
       <header className="site-header">
         <div className="shell header-inner">
-          <Link className="brand" href="/" aria-label={`${profile.name} ${profile.role} — home`}>
-            <strong>{profile.name}</strong>
+          <Link className="brand" href="/">
+            <strong>{profile.name}</strong>{" "}
             <span>{profile.role}</span>
           </Link>
           <nav aria-label="Main navigation">

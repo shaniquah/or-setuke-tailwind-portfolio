@@ -360,10 +360,16 @@ test("legacy about detail URLs redirect to the About section", async ({
 }) => {
   for (const path of [
     "/aboutme/tech-skills",
+  isMobile,
     "/aboutme/education",
   ]) {
+  if (isMobile) await page.setViewportSize({ width: 390, height: 844 });
     const response = await request.get(path, { maxRedirects: 0 });
     expect([307, 308]).toContain(response.status());
+    if (path === "/") {
+      await expect(page.locator(".brand")).toHaveAccessibleName("Otshepeng Setuke Product Engineer");
+      await expect(page.locator(".brand")).toHaveAttribute("href", "/");
+    }
   }
 
   await page.goto("/aboutme/tech-skills");
@@ -462,10 +468,21 @@ test("contact form rejects concurrent submissions without sending real mail", as
   await page.getByRole("link", { name: "Back to selected work" }).click();
   await expect(page).toHaveURL(/#work$/);
 });
- test("canonical metadata and crawler routes exist", async ({ page, request }) => {
-  await page.goto("/diaries");
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://or-setuke.vercel.app/diaries");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+test("canonical and social metadata match each route and crawler routes exist", async ({ page, request }) => {
+  for (const [path, title, description] of [
+    ["/diaries", "Software Diaries", "Writing on product engineering, applied AI and dependable software."],
+    ["/resume", "Résumé", "Public professional résumé for Otshepeng Setuke."],
+    ["/work/education-workflows", "Education workflows", "An engineering case study in education document workflows."],
+  ] as const) {
+    await page.goto(path);
+    const canonical = `https://or-setuke.vercel.app${path}`;
+    await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute("href", canonical);
+    await expect(page.locator('head meta[property="og:url"]')).toHaveAttribute("content", canonical);
+    await expect(page.locator('head meta[property="og:title"]')).toHaveAttribute("content", `${title} | Otshepeng Setuke`);
+    await expect(page.locator('head meta[property="og:description"]')).toHaveAttribute("content", description);
+    await expect(page.locator('head meta[property="og:image"]')).toHaveAttribute("content", "https://or-setuke.vercel.app/images/otshepeng-setuke-portrait.png");
+    await expect(page.locator('head meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  }
   await expect(await request.get("/robots.txt")).toBeOK();
   await expect(await request.get("/sitemap.xml")).toBeOK();
 });

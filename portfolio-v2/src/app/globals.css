@@ -1828,8 +1828,15 @@ summary:focus-visible, select:focus-visible { outline: 3px solid var(--bronze); 
 
 /* Print: permit sections to flow while keeping headings and role entries together. */
 @media print {
-  @page { size: A4; margin: 14mm 15mm; }
+  .resume-document { line-height: 1.36; }
+  .resume-document .resume-header { padding-bottom: 12px; }
+  .resume-document section h2 { margin-bottom: 7px; }
+  .resume-document section p, .resume-document ul { margin-block: 5px; }
+  .resume-document .resume-header h1 { font-size: 32pt; }
+  .resume-document .resume-role { margin-top: 11px; }
+  .resume-document .resume-role > h3 { font-size: 13pt; }
   .resume-document section { break-inside: auto; margin-top: 14px; }
+  .resume-skills { gap: 5px; }
   .resume-document section h2, .resume-document h3 { break-after: avoid; }
   .resume-document .resume-role, .resume-skills > div { break-inside: avoid; }
   .resume-document p, .resume-document li { orphans: 2; widows: 2; }

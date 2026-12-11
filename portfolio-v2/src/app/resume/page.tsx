@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { profile, experience, competencies, achievements, work } from "../../content/profile";
+import { editorialMetadata } from "../../lib/site-metadata";
 import { PrintButton } from "./print-button";
 
 export const metadata: Metadata = {
-  title: "Résumé | Otshepeng Setuke",
-  description: "Public professional résumé for Otshepeng Setuke.",
+  ...editorialMetadata(
+    "/resume",
+    "Résumé | Otshepeng Setuke",
+    "Public professional résumé for Otshepeng Setuke.",
+  ),
+  authors: [{ name: profile.name }],
   robots: { index: false, follow: false },
-  alternates: { canonical: "/resume" },
 };
 
 export default function ResumePage() {

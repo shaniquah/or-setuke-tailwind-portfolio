@@ -1,13 +1,13 @@
 import { spawn } from "node:child_process";
 import { mkdir } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 
 import { chromium } from "@playwright/test";
 
 const port = 3101;
 const origin = `http://127.0.0.1:${port}`;
-const output = resolve("public/resume/Otshepeng-Setuke-Resume.pdf");
+const output = resolve(process.argv[2] ?? "public/resume/Otshepeng-Setuke-Resume.pdf");
 const server = spawn(
   "npm",
   ["run", "dev", "--", "--hostname", "127.0.0.1", "--port", String(port)],
@@ -36,11 +36,12 @@ try {
     throw new Error("Timed out waiting for the local résumé route.");
   }
 
-  await mkdir(resolve("public/resume"), { recursive: true });
+  await mkdir(dirname(output), { recursive: true });
   browser = await chromium.launch();
   const page = await browser.newPage();
   await page.goto(`${origin}/resume`, { waitUntil: "networkidle" });
   await page.emulateMedia({ media: "print" });
+  await page.evaluate(() => document.fonts.ready);
   await page.pdf({
     path: output,
     tagged: true,

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
-import { isPublicProduction, siteUrl } from "../lib/site-metadata";
+import { isPublicProduction, siteUrl, socialPortrait } from "../lib/site-metadata";
 export const metadata: Metadata = {
   title: "Otshepeng Setuke | Product Engineer",
   description:
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/" },
   robots: { index: isPublicProduction, follow: isPublicProduction },
-  openGraph: { type: "website", siteName: "Otshepeng Setuke", title: "Otshepeng Setuke | Product Engineer", description: "Full-stack SaaS, applied AI and AWS Cloud.", url: siteUrl, images: [{ url: "/images/otshepeng-setuke-portrait.png", alt: "Portrait of Otshepeng Setuke" }] },
+  openGraph: { type: "website", siteName: "Otshepeng Setuke", title: "Otshepeng Setuke | Product Engineer", description: "Full-stack SaaS, applied AI and AWS Cloud.", url: siteUrl, images: [socialPortrait] },
   twitter: { card: "summary", title: "Otshepeng Setuke | Product Engineer", description: "Full-stack SaaS, applied AI and AWS Cloud." },
 };
 
