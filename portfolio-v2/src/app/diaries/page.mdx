@@ -1,5 +1,6 @@
 import { catalogue } from "../../content/editorial";
 import Link from "next/link";
+import { LinkedInEmbed } from "./linkedin-embed";
 
 <main className="diary-page">
   <header className="diary-masthead">
@@ -10,7 +11,7 @@ import Link from "next/link";
   </header>
   <section className="editorial-catalogue" aria-label="Publication catalogue">
     {catalogue.map(entry => (
-      <article className="editorial-entry" key={entry.id} id={entry.id}>
+      <article className={entry.id === "human-bottleneck" ? "editorial-entry editorial-entry--lead" : "editorial-entry"} key={entry.id} id={entry.id}>
         <p className="eyebrow">{entry.edition}</p>
         <h2>{entry.title}</h2>
         <p>{entry.description}</p>
@@ -27,11 +28,7 @@ import Link from "next/link";
           {entry.id === "hackathon-judge" ? <a href={catalogue.find(item => item.id === "credify3-system-thinking")?.href} target="_blank" rel="noopener noreferrer">View Credify&apos;s announcement</a> : null}
         </div>
         {entry.posts.map(post => (
-          <details className="editorial-embed" key={post.id}>
-            <summary>View embedded post</summary>
-            <iframe loading="lazy" referrerPolicy="strict-origin-when-cross-origin" src={post.embedUrl} title={post.title + " — LinkedIn post by " + post.publisher} />
-            <a className="diary-post-link" href={post.href} target="_blank" rel="noopener noreferrer">View post on LinkedIn</a>
-          </details>
+          <LinkedInEmbed key={post.id} post={post} />
         ))}
       </article>
     ))}

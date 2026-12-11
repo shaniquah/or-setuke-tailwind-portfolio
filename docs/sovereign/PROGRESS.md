@@ -14,6 +14,20 @@
 
 Always re-query GitHub before acting; these values are a checkpoint, not permission to overwrite a newer remote state. Inspect local `git status`, local commits and remote refs before synchronizing. Preserve any local changes.
 
+## 11 December 2026 development increment
+
+Started from `652ac86`, with matching local, fetched and PR heads. The [handover CI run](https://github.com/shaniquah/or-setuke-tailwind-portfolio/actions/runs/48639787140) and Vercel status checks were green. PR #2 was open and draft. Existing untracked files were preserved outside the commits.
+
+- **P1.1:** The brand home link now derives its accessible name from the visible name and role. Playwright verifies the exact name and destination. Automated axe passed at desktop and 390 × 844 on the candidate. The previously reported issue was not reproduced with the baseline suite's default emulated mobile viewport.
+- **P1.2:** The public résumé is now a two-page A4 PDF with tagged structure, an English language tag, heading bookmarks, embedded fonts and three contact/profile links. Both pages were rendered and reviewed. Extracted text matched the HTML source in order after normalizing whitespace and the print-styled tagline. The public content review found no telephone number, credential identifiers or other private additions. Both download paths served SHA-256 `1da897f95da9469a9edb46aaaec3976ebbabda2fc61d964fcfe839288e266476` from the local production build.
+- **P1.3:** Diaries, résumé and education workflows now provide route-specific Open Graph and Twitter titles and descriptions, use the approved portrait, and emit matching canonical and Open Graph URLs. Verified in the browser and in the local production HTTP response.
+- **P2.1:** Removed the AWS artwork's oversized positioning and polygon mask. Verified the decoded, uncropped artwork fits its frame at all nine acceptance viewports.
+- **P2.2:** Volume 02 leads the five-entry catalogue. The four native disclosures form a single group and mount their iframe on expansion. Tests opened each with the keyboard while intercepting LinkedIn, verified the selected request and direct fallback, and confirmed that closing the last disclosure removed the iframe.
+
+Locked install, production dependency audit, TypeScript, ESLint and 10 unit tests passed. The 28 desktop/mobile Playwright tests, including axe and intercepted contact, passed against the local production build. The default Turbopack build could not bind its local MDX worker port in this environment. The local production build passed with Next.js Webpack. Use the GitHub quality job to verify the default build on the candidate SHA.
+
+**Release remains HOLD.** Verify the candidate preview and deployment SHA, manual and assistive-technology accessibility, performance, physical touch behavior in LinkedIn frames, and the production mappings/indexing gate. Keep real contact delivery untested unless separately authorized. Owner decisions remain the intended canonical Credly URL or issuer evidence, credential proof and identifier privacy, formal role title and appointment date if public wording is to change, and whether to authorize live contact verification or accept the delivery risk.
+
 ## Completed increments in the current feature branch
 
 - Portfolio 2.0 replacement scaffold under `portfolio-v2/`; legacy `my-portfolio/` remains untouched.

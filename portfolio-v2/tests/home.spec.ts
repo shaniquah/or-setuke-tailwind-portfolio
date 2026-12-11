@@ -126,19 +126,36 @@ test("portfolio navigation and contact form", async ({ page, request }) => {
     "https://www.linkedin.com/feed/update/urn:li:ugcPost:7521969399185125377/",
   );
   await expect(page.locator(".editorial-entry")).toHaveCount(5);
+  await expect(page.locator(".editorial-entry").first()).toHaveAttribute("id", "human-bottleneck");
+  await expect(page.locator("#human-bottleneck")).toHaveClass(/editorial-entry--lead/);
   await expect(page.getByRole("heading", { name: "The Human Bottleneck in Agentic Engineering" })).toBeVisible();
-  for (const disclosure of await page.locator(".editorial-embed summary").all()) await disclosure.click();
-  await expect(page.locator("iframe")).toHaveCount(4);
+  await expect(page.locator("iframe")).toHaveCount(0);
+  const embedRequests: string[] = [];
+  await page.route("https://www.linkedin.com/embed/**", route => {
+    embedRequests.push(route.request().url());
+    return route.abort();
+  });
   const postEmbeds = [
     "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536080615763419136",
     "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7535411148452524032",
     "https://www.linkedin.com/embed/feed/update/urn:li:share:7353854057444270080",
     "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7521969399185125377",
   ];
+  const disclosures = page.locator(".editorial-embed");
+  await expect(disclosures).toHaveCount(postEmbeds.length);
   for (const [index, embedUrl] of postEmbeds.entries()) {
-    await expect(page.locator("iframe").nth(index)).toHaveAttribute("src", embedUrl);
+    const disclosure = disclosures.nth(index);
+    await disclosure.locator("summary").press("Enter");
+    await expect(page.locator(".editorial-embed[open]")).toHaveCount(1);
+    await expect(page.locator("iframe")).toHaveCount(1);
+    await expect(disclosure.locator("iframe")).toHaveAttribute("src", embedUrl);
+    const fallback = disclosure.getByRole("link", { name: "View post on LinkedIn" });
+    await expect(fallback).toBeVisible();
+    await expect(fallback).toHaveAttribute("href", embedUrl.replace("/embed/", "/") + "/");
+    await expect.poll(() => embedRequests.length).toBe(index + 1);
   }
-  await expect(page.getByRole("link", { name: /View post on LinkedIn/ })).toHaveCount(4);
+  await disclosures.last().locator("summary").press("Enter");
+  await expect(page.locator("iframe")).toHaveCount(0);
 
   await page.goto("/");
   await page.route("**/api/contact", async (route) => {
@@ -343,10 +360,16 @@ test("résumé can be viewed and downloaded without private phone details", asyn
 
 test("homepage and editorial page pass automated accessibility checks", async ({
   page,
+  isMobile,
 }) => {
   test.setTimeout(60_000);
+  if (isMobile) await page.setViewportSize({ width: 390, height: 844 });
   for (const path of ["/", "/diaries", "/resume"]) {
     await page.goto(path);
+    if (path === "/") {
+      await expect(page.locator(".brand")).toHaveAccessibleName("Otshepeng Setuke Product Engineer");
+      await expect(page.locator(".brand")).toHaveAttribute("href", "/");
+    }
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
@@ -360,16 +383,10 @@ test("legacy about detail URLs redirect to the About section", async ({
 }) => {
   for (const path of [
     "/aboutme/tech-skills",
-  isMobile,
     "/aboutme/education",
   ]) {
-  if (isMobile) await page.setViewportSize({ width: 390, height: 844 });
     const response = await request.get(path, { maxRedirects: 0 });
     expect([307, 308]).toContain(response.status());
-    if (path === "/") {
-      await expect(page.locator(".brand")).toHaveAccessibleName("Otshepeng Setuke Product Engineer");
-      await expect(page.locator(".brand")).toHaveAttribute("href", "/");
-    }
   }
 
   await page.goto("/aboutme/tech-skills");
@@ -417,9 +434,27 @@ test("mobile navigation closes on selection and Escape", async ({ page }) => {
 });
 
 test("credential and editorial components reflow at narrow widths", async ({ page }) => {
-  for (const width of [320, 390, 768, 1024]) {
-    await page.setViewportSize({ width, height: 844 });
+  const viewports = [
+    [320, 568], [360, 800], [390, 844], [430, 932], [768, 1024],
+    [1024, 768], [1280, 800], [1440, 900], [1920, 1080],
+  ] as const;
+  for (const [width, height] of viewports) {
+    await page.setViewportSize({ width, height });
     await page.goto("/");
+    const awsArtwork = page.locator(".credential--aws img");
+    await awsArtwork.scrollIntoViewIfNeeded();
+    expect(await awsArtwork.evaluate(async (image: HTMLImageElement) => {
+      await image.decode();
+      const frame = image.parentElement!;
+      const outer = frame.getBoundingClientRect();
+      const inner = image.getBoundingClientRect();
+      const style = getComputedStyle(image);
+      return frame.scrollWidth <= frame.clientWidth
+        && inner.width > 0 && inner.height > 0
+        && inner.left >= outer.left && inner.right <= outer.right
+        && inner.top >= outer.top && inner.bottom <= outer.bottom
+        && style.objectFit === "contain" && style.clipPath === "none";
+    }), `AWS artwork at ${width} × ${height}`).toBe(true);
     expect(await page.locator(".credential, .credential-copy, .diaries-layout, .diaries-layout > *").evaluateAll(nodes =>
       nodes.every(node => node.scrollWidth <= node.clientWidth + 1)
     )).toBeTruthy();

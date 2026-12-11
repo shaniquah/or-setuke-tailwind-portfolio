@@ -2,6 +2,8 @@
 
 This backlog reflects the approved Sovereign Edition scope and the comparative UAT. Re-check the live branch and current preview before each increment. Batch related changes into one atomic commit; do not create one commit/deployment per file.
 
+P1.1–P1.3 and P2.1–P2.2 have been implemented and locally verified. See [PROGRESS.md](./PROGRESS.md) for evidence and the remaining acceptance checks. P1.4 remains owner-dependent.
+
 ## P1 — Trust, accessibility and document correctness
 
 ### P1.1 Fix homepage brand accessible name (A11Y-02)

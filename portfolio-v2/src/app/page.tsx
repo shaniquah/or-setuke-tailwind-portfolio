@@ -362,9 +362,7 @@ export default function Home() {
                   {credential.mark === "codespace" ? (
                     <CodeSpaceLogo />
                   ) : credential.imageSrc && credential.imageAlt ? (
-                    <div
-                      className={`credential-image-frame${credential.mark === "aws" ? " credential-image-frame--aws" : ""}`}
-                    >
+                    <div className="credential-image-frame">
                       <Image
                         alt={credential.imageAlt}
                         className="credential-image"
