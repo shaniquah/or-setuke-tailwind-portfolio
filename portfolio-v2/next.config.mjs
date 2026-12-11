@@ -9,6 +9,11 @@ export default withMDX({
   async redirects() {
     return [
       {
+        source: "/resume-download/FullStack_JS_Software_Dev_Intern_Resume.pdf",
+        destination: "/resume/Otshepeng-Setuke-Resume.pdf",
+        permanent: true,
+      },
+      {
         source: "/aboutme/:path*",
         destination: "/#about",
         permanent: false,

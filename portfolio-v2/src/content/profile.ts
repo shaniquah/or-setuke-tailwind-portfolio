@@ -153,7 +153,7 @@ export const achievements: readonly AchievementEntry[] = [
     value: "7",
     label: "Production products",
     detail:
-      "Across accounting, HR, support, education, recruitment and public-sector systems.",
+      "Contributed to products across accounting, HR, support, education, recruitment and public-sector systems.",
   },
   {
     id: "pull-requests",
@@ -229,6 +229,7 @@ export const competencies: readonly Capability[] = [
     title: "Cloud & AI",
     technologies: [
       "AWS S3",
+      "AWS CodeBuild",
       "IAM",
       "Lambda",
       "EC2",
@@ -252,6 +253,7 @@ export const competencies: readonly Capability[] = [
       "WebSockets",
       "Laravel Reverb & Echo",
       "PWA",
+      "Cross-platform web-view integrations",
       "Firebase Cloud Messaging",
       "Firebase App Distribution",
       "Flutter / FlutterFire",
